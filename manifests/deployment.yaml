@@ -12,6 +12,14 @@ spec:
       labels:
         app: open-webui
     spec:
+      initContainers:
+        - name: ollama-model-pull
+          image: ollama/ollama:latest
+          command:
+            ["sh", "-c", "ollama serve & sleep 5 && ollama pull smollm2:135m"]
+          volumeMounts:
+            - name: ollama-data
+              mountPath: /root/.ollama
       containers:
         - name: open-webui
           image: ghcr.io/open-webui/open-webui:main-slim
